@@ -8,8 +8,9 @@ the parent directory).
 Python 3.13 · FastAPI · SQLAlchemy 2 · PostgreSQL 16 · Jinja2 · plain CSS/JS.
 
 ## Database
-- DB: `tripe`, user: `tripe_user`, password: `tripe_pass`, host: localhost:5432.
-- DSN lives in `tripe/.env` as `DATABASE_URL`.
+- DB: `tripe`, user: `tripe_user`, host: localhost:5432.
+- DSN lives in `tripe/.env` as `DATABASE_URL` (required, no default — see
+  `.env.example`; `SECRET_KEY` is also required). Never commit `.env`.
 - Tables are created on startup via `Base.metadata.create_all`; seed runs
   idempotently on startup (`app/seed.py` — only seeds if `cases` is empty).
 - To reset to a clean seed state:

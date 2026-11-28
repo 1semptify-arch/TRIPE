@@ -30,8 +30,8 @@ their escalation process. Built with **Python + FastAPI + PostgreSQL + Jinja2
 
 ## Run (local)
 
-PostgreSQL is already configured. The app uses its own DB `tripe` / user
-`tripe_user` (password `tripe_pass`) — see `.env`.
+PostgreSQL is required. Copy `.env.example` to `.env` and set `DATABASE_URL`
+and `SECRET_KEY` — the app raises at startup if either is missing.
 
 ```powershell
 cd "C:\master-repo\sources\app-bradley-collection\tripe"
@@ -41,6 +41,17 @@ cd "C:\master-repo\sources\app-bradley-collection\tripe"
 
 Open http://127.0.0.1:8013 — tables are created and seeded with mock cases,
 evidence, and statutes automatically on first startup.
+
+## Smoke test
+
+With the server running on :8013:
+
+```powershell
+# Optional: tenant name used on generated documents and as the signer
+# (defaults to "Tenant")
+$env:TRIPE_CASE_TENANT_NAME="<tenant name>"
+python scripts\smoke_test.py
+```
 
 ## Key endpoints
 
